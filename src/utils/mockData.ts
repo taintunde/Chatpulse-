@@ -1,0 +1,523 @@
+import { Contact, Message, StatusUpdate, CallRecord, Channel, UserProfile } from '../types';
+import { generateRandomWaveform } from './helpers';
+
+export const initialUserProfile: UserProfile = {
+  id: 'me',
+  name: 'Tunde T.',
+  phone: '+1 (555) 019-2834',
+  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
+  about: 'Available • Coding something amazing 🚀',
+  wallpaper: 'default-dark',
+  wallpaperBrightness: 100,
+  theme: 'dark',
+  soundEnabled: true,
+  readReceipts: true,
+  enterIsSend: false,
+  lastSeenPrivacy: 'everyone',
+  defaultDisappearingTimer: 0,
+};
+
+export const initialContacts: Contact[] = [
+  {
+    id: 'meta-ai',
+    name: 'Meta AI',
+    phone: 'meta-ai@whatsapp',
+    avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80',
+    about: 'Ask me anything or say /imagine to generate art 🤖✨',
+    isOnline: true,
+    lastSeen: 'online',
+    unreadCount: 0,
+    isPinned: true,
+    isAi: true,
+  },
+  {
+    id: 'sarah-chen',
+    name: 'Sarah Chen',
+    phone: '+1 (555) 342-9811',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80',
+    about: 'Design is not just what it looks like, it’s how it works 🎨',
+    isOnline: true,
+    lastSeen: 'online',
+    unreadCount: 2,
+    isPinned: true,
+  },
+  {
+    id: 'family-group',
+    name: 'Family 🏡',
+    phone: 'group-family',
+    avatar: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&auto=format&fit=crop&q=80',
+    about: 'Home sweet home ❤️ Always stay connected',
+    isOnline: true,
+    lastSeen: 'Mom, Dad, Emma, You',
+    isGroup: true,
+    groupMembers: ['Mom', 'Dad', 'Emma Watson', 'You'],
+    unreadCount: 3,
+    isPinned: true,
+  },
+  {
+    id: 'alex-rivera',
+    name: 'Alex Rivera',
+    phone: '+1 (555) 782-4109',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
+    about: 'Coffee first, everything else later ☕⚡',
+    isOnline: false,
+    lastSeen: 'today at 1:15 PM',
+    unreadCount: 0,
+  },
+  {
+    id: 'tech-community',
+    name: 'TypeScript & React Devs ⚛️',
+    phone: 'group-tech',
+    avatar: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&auto=format&fit=crop&q=80',
+    about: 'Modern web architecture, performance & UI discussion',
+    isOnline: true,
+    lastSeen: '248 members',
+    isGroup: true,
+    groupMembers: ['Alex', 'Sarah', 'David Miller', 'You', '+244 others'],
+    unreadCount: 5,
+  },
+  {
+    id: 'emma-watson',
+    name: 'Emma Watson',
+    phone: '+1 (555) 439-0122',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80',
+    about: 'Exploring the world 🌍✈️ Next stop: Tokyo 🇯🇵',
+    isOnline: false,
+    lastSeen: 'yesterday at 9:45 PM',
+    unreadCount: 0,
+  },
+  {
+    id: 'david-miller',
+    name: 'David Miller',
+    phone: '+1 (555) 651-7890',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80',
+    about: 'Sound engineer & Music producer 🎧🎹',
+    isOnline: true,
+    lastSeen: 'online',
+    unreadCount: 0,
+  }
+];
+
+export const initialMessages: Record<string, Message[]> = {
+  'meta-ai': [
+    {
+      id: 'm-ai-1',
+      chatId: 'meta-ai',
+      senderId: 'meta-ai',
+      senderName: 'Meta AI',
+      isMe: false,
+      type: 'text',
+      content: 'Hi! I’m Meta AI on WhatsApp. Ask me anything, request summaries, ask for code tips, or plan your next trip! 🤖',
+      timestamp: new Date(Date.now() - 3600000 * 5).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-ai-2',
+      chatId: 'meta-ai',
+      senderId: 'me',
+      senderName: 'You',
+      isMe: true,
+      type: 'text',
+      content: 'Give me 3 quick tips for building super responsive web apps!',
+      timestamp: new Date(Date.now() - 3600000 * 4).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-ai-3',
+      chatId: 'meta-ai',
+      senderId: 'meta-ai',
+      senderName: 'Meta AI',
+      isMe: false,
+      type: 'text',
+      content: 'Here are 3 essential principles 🚀:\n\n1. **Fluid Layouts with Tailwind**: Use clamp() and container queries rather than rigid fixed widths.\n2. **Zero Layout Shifts (CLS)**: Always provide explicit aspect-ratios for images and media wrappers.\n3. **Touch-First Touch Targets**: Ensure clickable buttons and chips have at least 44x44px hitboxes for thumbs on mobile devices.\n\nLet me know if you need code examples! 💻',
+      timestamp: new Date(Date.now() - 3600000 * 3).toISOString(),
+      status: 'read',
+      reactions: { '👍': ['You'] }
+    }
+  ],
+
+  'sarah-chen': [
+    {
+      id: 'm-sc-1',
+      chatId: 'sarah-chen',
+      senderId: 'sarah-chen',
+      senderName: 'Sarah Chen',
+      isMe: false,
+      type: 'text',
+      content: 'Hey! Did you have a chance to check the new design components for WhatsApp UI?',
+      timestamp: new Date(Date.now() - 3600000 * 2).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-sc-2',
+      chatId: 'sarah-chen',
+      senderId: 'me',
+      senderName: 'You',
+      isMe: true,
+      type: 'text',
+      content: 'Yes! The typography and dark mode accents are super crisp. Check this preview render 👇',
+      timestamp: new Date(Date.now() - 3600000 * 1.5).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-sc-3',
+      chatId: 'sarah-chen',
+      senderId: 'me',
+      senderName: 'You',
+      isMe: true,
+      type: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80',
+      caption: 'Look at the color palette with emerald WhatsApp tones 🌿',
+      content: '',
+      timestamp: new Date(Date.now() - 3600000 * 1.2).toISOString(),
+      status: 'read',
+      reactions: { '🔥': ['Sarah Chen'] }
+    },
+    {
+      id: 'm-sc-4',
+      chatId: 'sarah-chen',
+      senderId: 'sarah-chen',
+      senderName: 'Sarah Chen',
+      isMe: false,
+      type: 'voice_note',
+      content: '',
+      audioDuration: 18,
+      audioWaveform: generateRandomWaveform(32),
+      timestamp: new Date(Date.now() - 1800000).toISOString(),
+      status: 'delivered',
+      reactions: { '❤️': ['You'] }
+    },
+    {
+      id: 'm-sc-5',
+      chatId: 'sarah-chen',
+      senderId: 'sarah-chen',
+      senderName: 'Sarah Chen',
+      isMe: false,
+      type: 'text',
+      content: 'Let me know what you think of the voice note! We can push the release today 🚀',
+      timestamp: new Date(Date.now() - 600000).toISOString(),
+      status: 'delivered',
+    }
+  ],
+
+  'family-group': [
+    {
+      id: 'm-fg-1',
+      chatId: 'family-group',
+      senderId: 'Mom',
+      senderName: 'Mom',
+      senderAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80',
+      isMe: false,
+      type: 'text',
+      content: 'Good morning everyone! Sunday family dinner is at 6 PM this week 🍲❤️',
+      timestamp: new Date(Date.now() - 7200000).toISOString(),
+      status: 'read',
+      reactions: { '❤️': ['Emma Watson', 'You'] }
+    },
+    {
+      id: 'm-fg-2',
+      chatId: 'family-group',
+      senderId: 'Dad',
+      senderName: 'Dad',
+      senderAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80',
+      isMe: false,
+      type: 'poll',
+      content: '',
+      pollQuestion: 'What should we make for Sunday dessert? 🍰',
+      pollOptions: [
+        { id: 'opt-1', text: 'Homemade Apple Pie 🥧', votes: ['Mom', 'You'] },
+        { id: 'opt-2', text: 'Tiramisu ☕', votes: ['Emma Watson'] },
+        { id: 'opt-3', text: 'Chocolate Lava Cake 🍫', votes: ['Dad'] },
+      ],
+      allowMultipleAnswers: false,
+      timestamp: new Date(Date.now() - 5400000).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-fg-3',
+      chatId: 'family-group',
+      senderId: 'Emma Watson',
+      senderName: 'Emma Watson',
+      senderAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80',
+      isMe: false,
+      type: 'location',
+      content: '',
+      locationData: {
+        name: 'The Bakery & Cafe',
+        address: '42 Blossom Street, Downtown',
+        latitude: 37.7749,
+        longitude: -122.4194,
+        mapImage: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&auto=format&fit=crop&q=80'
+      },
+      timestamp: new Date(Date.now() - 1200000).toISOString(),
+      status: 'read',
+    }
+  ],
+
+  'alex-rivera': [
+    {
+      id: 'm-ar-1',
+      chatId: 'alex-rivera',
+      senderId: 'alex-rivera',
+      senderName: 'Alex Rivera',
+      isMe: false,
+      type: 'text',
+      content: 'Bro! Are we still heading out for coffee later this afternoon?',
+      timestamp: new Date(Date.now() - 86400000).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-ar-2',
+      chatId: 'alex-rivera',
+      senderId: 'me',
+      senderName: 'You',
+      isMe: true,
+      type: 'text',
+      content: 'Yeah absolutely! Let’s meet at the corner cafe around 4:30.',
+      timestamp: new Date(Date.now() - 82800000).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-ar-3',
+      chatId: 'alex-rivera',
+      senderId: 'alex-rivera',
+      senderName: 'Alex Rivera',
+      isMe: false,
+      type: 'sticker',
+      content: '',
+      mediaUrl: 'https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif',
+      timestamp: new Date(Date.now() - 3600000 * 20).toISOString(),
+      status: 'read',
+      reactions: { '😂': ['You'] }
+    }
+  ],
+
+  'tech-community': [
+    {
+      id: 'm-tc-1',
+      chatId: 'tech-community',
+      senderId: 'David Miller',
+      senderName: 'David Miller',
+      isMe: false,
+      type: 'text',
+      content: 'Vite 6 with React 19 is blazingly fast. Server side streaming and actions make DX so much better.',
+      timestamp: new Date(Date.now() - 7200000).toISOString(),
+      status: 'read',
+      reactions: { '🚀': ['Alex', 'Sarah', 'You'] }
+    },
+    {
+      id: 'm-tc-2',
+      chatId: 'tech-community',
+      senderId: 'Sarah Chen',
+      senderName: 'Sarah Chen',
+      isMe: false,
+      type: 'document',
+      content: '',
+      fileName: 'System-Architecture-2026.pdf',
+      fileSize: '4.8 MB',
+      timestamp: new Date(Date.now() - 3600000).toISOString(),
+      status: 'read',
+    }
+  ],
+
+  'emma-watson': [
+    {
+      id: 'm-ew-1',
+      chatId: 'emma-watson',
+      senderId: 'emma-watson',
+      senderName: 'Emma Watson',
+      isMe: false,
+      type: 'text',
+      content: 'Look at the view from Mount Fuji this morning! 🗻✨',
+      timestamp: new Date(Date.now() - 86400000 * 2).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-ew-2',
+      chatId: 'emma-watson',
+      senderId: 'emma-watson',
+      senderName: 'Emma Watson',
+      isMe: false,
+      type: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=800&auto=format&fit=crop&q=80',
+      caption: 'Sunrise over Japan 🇯🇵',
+      content: '',
+      timestamp: new Date(Date.now() - 86400000 * 2 + 60000).toISOString(),
+      status: 'read',
+      reactions: { '😍': ['You'] }
+    }
+  ],
+
+  'david-miller': [
+    {
+      id: 'm-dm-1',
+      chatId: 'david-miller',
+      senderId: 'david-miller',
+      senderName: 'David Miller',
+      isMe: false,
+      type: 'voice_note',
+      content: '',
+      audioDuration: 24,
+      audioWaveform: generateRandomWaveform(32),
+      timestamp: new Date(Date.now() - 86400000).toISOString(),
+      status: 'read',
+    },
+    {
+      id: 'm-dm-2',
+      chatId: 'david-miller',
+      senderId: 'me',
+      senderName: 'You',
+      isMe: true,
+      type: 'text',
+      content: 'That new audio master track sounds phenomenal! Loving the crisp low-end bass 🔥',
+      timestamp: new Date(Date.now() - 82000000).toISOString(),
+      status: 'read',
+      reactions: { '🙌': ['David Miller'] }
+    }
+  ]
+};
+
+export const initialStatusUpdates: StatusUpdate[] = [
+  {
+    id: 'st-sarah',
+    userId: 'sarah-chen',
+    userName: 'Sarah Chen',
+    userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80',
+    timestamp: '25 minutes ago',
+    type: 'image',
+    mediaUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=80',
+    textCaption: 'Late night coding session with good vibes & coffee 💻☕',
+    viewsCount: 18,
+    isViewed: false,
+  },
+  {
+    id: 'st-alex',
+    userId: 'alex-rivera',
+    userName: 'Alex Rivera',
+    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
+    timestamp: '2 hours ago',
+    type: 'text',
+    textCaption: '“Simplicity is the soul of efficiency.” — Austin Freeman 💡',
+    backgroundColor: '#075e54',
+    textColor: '#ffffff',
+    viewsCount: 34,
+    isViewed: false,
+  },
+  {
+    id: 'st-emma',
+    userId: 'emma-watson',
+    userName: 'Emma Watson',
+    userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80',
+    timestamp: '5 hours ago',
+    type: 'image',
+    mediaUrl: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800&auto=format&fit=crop&q=80',
+    textCaption: 'Tokyo cherry blossoms in full bloom 🌸',
+    viewsCount: 52,
+    isViewed: true,
+  },
+  {
+    id: 'st-david',
+    userId: 'david-miller',
+    userName: 'David Miller',
+    userAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80',
+    timestamp: '7 hours ago',
+    type: 'text',
+    textCaption: 'New synth track dropping this Friday on all platforms! 🎹🎵🎧',
+    backgroundColor: '#7c3aed',
+    textColor: '#ffffff',
+    viewsCount: 41,
+    isViewed: true,
+  }
+];
+
+export const initialCallRecords: CallRecord[] = [
+  {
+    id: 'call-1',
+    contactId: 'sarah-chen',
+    contactName: 'Sarah Chen',
+    contactAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80',
+    type: 'video',
+    direction: 'incoming',
+    timestamp: 'Today, 11:20 AM',
+    duration: '14 min 32 sec'
+  },
+  {
+    id: 'call-2',
+    contactId: 'alex-rivera',
+    contactName: 'Alex Rivera',
+    contactAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
+    type: 'voice',
+    direction: 'outgoing',
+    timestamp: 'Today, 9:45 AM',
+    duration: '6 min 15 sec'
+  },
+  {
+    id: 'call-3',
+    contactId: 'david-miller',
+    contactName: 'David Miller',
+    contactAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80',
+    type: 'voice',
+    direction: 'missed',
+    timestamp: 'Yesterday, 8:12 PM',
+  },
+  {
+    id: 'call-4',
+    contactId: 'emma-watson',
+    contactName: 'Emma Watson',
+    contactAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80',
+    type: 'video',
+    direction: 'outgoing',
+    timestamp: 'August 16, 4:30 PM',
+    duration: '28 min 04 sec'
+  }
+];
+
+export const initialChannels: Channel[] = [
+  {
+    id: 'chan-whatsapp',
+    name: 'WhatsApp Official',
+    avatar: 'https://images.unsplash.com/photo-1614680376593-902f749f7ffc?w=400&auto=format&fit=crop&q=80',
+    verified: true,
+    category: 'Product & Updates',
+    followersCount: '142M followers',
+    description: 'The official channel for WhatsApp news, feature launches, and security tips.',
+    recentPost: {
+      text: 'You can now share HD photos and send voice notes with customizable speed multipliers! 🚀 Update your app to enjoy the newest features.',
+      imageUrl: 'https://images.unsplash.com/photo-1616469829941-c7200edec809?w=800&auto=format&fit=crop&q=80',
+      timestamp: 'Today, 10:00 AM',
+      likesCount: 84920
+    },
+    isFollowing: true,
+  },
+  {
+    id: 'chan-tech',
+    name: 'Tech Insider',
+    avatar: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&auto=format&fit=crop&q=80',
+    verified: true,
+    category: 'Technology & AI',
+    followersCount: '28.4M followers',
+    description: 'Breaking news on AI models, quantum computing, and future tech.',
+    recentPost: {
+      text: 'Generative AI on mobile devices is set to process 10x faster with new neural hardware chips announced today.',
+      timestamp: 'Yesterday, 3:15 PM',
+      likesCount: 31200
+    },
+    isFollowing: false,
+  },
+  {
+    id: 'chan-nature',
+    name: 'National Geographic',
+    avatar: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&auto=format&fit=crop&q=80',
+    verified: true,
+    category: 'Nature & Science',
+    followersCount: '45.1M followers',
+    description: 'Inspiring people to care about the planet since 1888.',
+    recentPost: {
+      text: 'A rare sighting of the bioluminescent coral reefs beneath the turquoise waters of Raja Ampat 🪸🌊',
+      imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80',
+      timestamp: '2 days ago',
+      likesCount: 65110
+    },
+    isFollowing: true,
+  }
+];

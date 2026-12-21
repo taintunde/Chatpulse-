@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.45);
+}
+
+/* WhatsApp classic doodle background textures */
+.whatsapp-doodle-light {
+  background-color: #efeae2;
+  background-image: radial-gradient(#d1c7b7 0.85px, transparent 0.85px), radial-gradient(#d1c7b7 0.85px, #efeae2 0.85px);
+  background-size: 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+
+.whatsapp-doodle-dark {
+  background-color: #0b141a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, #0b141a 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.whatsapp-doodle-midnight {
+  background-color: #0c1017;
+  background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Audio Waveform bar animations */
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-waveform {
+  animation: wavePulse 1.2s ease-in-out infinite;
+}
+
+/* Pulse recording glow */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.08); }
+}
+
+.animate-record-pulse {
+  animation: pulseGlow 1.5s infinite;
+}

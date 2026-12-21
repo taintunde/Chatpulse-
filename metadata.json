@@ -1,0 +1,9 @@
+{
+  "name": "WhatsApp",
+  "description": "A comprehensive mobile and web messaging experience with real-time conversations, voice notes, status updates, video/voice calls, media sharing, and customizable themes.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
